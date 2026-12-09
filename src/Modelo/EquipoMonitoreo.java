@@ -1,7 +1,9 @@
 package Modelo;
 
+/** Especializa el modelo común con la cantidad de parámetros y su lista de verificación. */
 public class EquipoMonitoreo extends EquipoMedico {
 
+    // La lista y el conteo se obtienen de este mismo arreglo.
     private static final String[] VERIFICACIONES = {
         "Inspección visual",
         "Alimentación eléctrica",
@@ -15,6 +17,7 @@ public class EquipoMonitoreo extends EquipoMedico {
 
     private int cantidadParametros;
 
+    // super inicializa los datos comunes. Esta clase exige al menos un parámetro.
     public EquipoMonitoreo(String nombre, String marca, String modelo,
             String numeroSerie, String ubicacion, int cantidadParametros) {
         super(nombre, marca, modelo, numeroSerie, ubicacion);
@@ -55,6 +58,7 @@ public class EquipoMonitoreo extends EquipoMedico {
         return VERIFICACIONES.length;
     }
 
+    // Complementa la validación común y agrega la cantidad de parámetros a la fila CSV.
     @Override
     public boolean validarDatos() {
         return super.validarDatos() && cantidadParametros > 0;

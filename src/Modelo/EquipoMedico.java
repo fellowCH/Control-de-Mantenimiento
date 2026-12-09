@@ -1,5 +1,6 @@
 package Modelo;
 
+/** Define los datos y las operaciones que comparten todas las categorías de equipos. */
 public abstract class EquipoMedico implements IExportable, IValidable {
 
     private String nombre;
@@ -8,6 +9,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
     private String numeroSerie;
     private String ubicacion;
 
+    // El constructor usa los setters para aplicar las mismas reglas desde el inicio.
     public EquipoMedico(String nombre, String marca, String modelo,
             String numeroSerie, String ubicacion) {
         setNombre(nombre);
@@ -17,6 +19,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
         setUbicacion(ubicacion);
     }
 
+    // Los getters consultan los atributos privados y los setters validan antes de asignarlos.
     public String getNombre() {
         return nombre;
     }
@@ -57,6 +60,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
         this.ubicacion = validarTexto(ubicacion, "La ubicación");
     }
 
+    // Cada subclase define su categoría, su detalle y sus verificaciones.
     public abstract String obtenerTipoEquipo();
 
     public abstract String obtenerListaVerificacion();
@@ -65,6 +69,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
 
     public abstract int calcularCantidadVerificaciones();
 
+    // Comprueba los datos comunes. Cada categoría puede revisar también sus propios datos.
     @Override
     public boolean validarDatos() {
         return tieneTexto(nombre) && tieneTexto(marca) && tieneTexto(modelo)
@@ -79,6 +84,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
                 + campoCSV(obtenerTipoEquipo());
     }
 
+    // Identificación corta del equipo para mostrarla en selectores.
     @Override
     public String toString() {
         return numeroSerie + " - " + nombre + " - " + marca + " - " + modelo;
@@ -95,6 +101,7 @@ public abstract class EquipoMedico implements IExportable, IValidable {
         return texto != null && !texto.trim().isEmpty();
     }
 
+    // Las comillas conservan como un solo campo los valores con separadores o saltos de línea.
     protected static String campoCSV(String valor) {
         if (valor.contains(",") || valor.contains("\"") || valor.contains("\n")
                 || valor.contains("\r")) {

@@ -1,7 +1,9 @@
 package Modelo;
 
+/** Especializa el modelo común con la modalidad y la lista de los equipos de imagen. */
 public class EquipoImagen extends EquipoMedico {
 
+    // La lista y el conteo se obtienen de este mismo arreglo.
     private static final String[] VERIFICACIONES = {
         "Inspección visual",
         "Condiciones ambientales",
@@ -13,6 +15,7 @@ public class EquipoImagen extends EquipoMedico {
 
     private String modalidadImagen;
 
+    // super inicializa los datos comunes. Esta clase valida y guarda la modalidad.
     public EquipoImagen(String nombre, String marca, String modelo,
             String numeroSerie, String ubicacion, String modalidadImagen) {
         super(nombre, marca, modelo, numeroSerie, ubicacion);
@@ -47,6 +50,7 @@ public class EquipoImagen extends EquipoMedico {
         return VERIFICACIONES.length;
     }
 
+    // Complementa la validación común y agrega la modalidad a la fila CSV.
     @Override
     public boolean validarDatos() {
         return super.validarDatos() && modalidadImagen != null && !modalidadImagen.trim().isEmpty();
