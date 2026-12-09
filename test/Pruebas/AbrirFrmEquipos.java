@@ -4,6 +4,7 @@ import Gestion.GestorSistema;
 import Vista.FrmEquipos;
 import java.awt.EventQueue;
 
+/** Abre el formulario por separado con un gestor de prueba en memoria. */
 public class AbrirFrmEquipos {
 
     public static void main(String[] args) {

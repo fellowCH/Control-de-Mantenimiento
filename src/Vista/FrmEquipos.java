@@ -11,10 +11,12 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 
+/** Presenta el inventario y delega las operaciones de equipos al gestor recibido. */
 public class FrmEquipos extends javax.swing.JFrame {
 
     private final GestorSistema gestor;
 
+    // Prepara los controles, carga el inventario del gestor y conecta los eventos.
     public FrmEquipos(GestorSistema gestor) {
         initComponents();
         this.gestor = Objects.requireNonNull(gestor, "El gestor es obligatorio.");
@@ -31,6 +33,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         configurarEventos();
     }
 
+    // Los botones y los cambios de selección llaman al método que atiende cada acción.
     private void configurarEventos() {
         rdbImagen.addActionListener(evento -> actualizarCamposEspecificos());
         rdbMonitoreo.addActionListener(evento -> actualizarCamposEspecificos());
@@ -48,6 +51,8 @@ public class FrmEquipos extends javax.swing.JFrame {
         });
     }
 
+    // Las operaciones de registro, modificación y eliminación usan el mismo gestor.
+    // Cuando un cambio se aplica, se actualizan la tabla y los indicadores.
     private void registrarEquipo() {
         try {
             EquipoMedico equipo = crearEquipoDesdeFormulario();
@@ -117,6 +122,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         lblEstado.setText("Equipo eliminado: " + serie);
     }
 
+    // Restablece los campos y devuelve el formulario al modo de registro.
     private void limpiarFormulario() {
         txtNumeroSerie.setText("");
         txtNombre.setText("");
@@ -133,6 +139,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         txtNumeroSerie.requestFocusInWindow();
     }
 
+    // La serie vincula lo que se busca con la fila seleccionada y con el objeto del gestor.
     private void buscarEquipo() {
         String consulta = txtBuscarSerie.getText().trim();
         if (consulta.isEmpty()) {
@@ -189,6 +196,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         return gestor.buscarEquipo(serie);
     }
 
+    // Al editar, el formulario carga los datos del equipo y bloquea su serie y categoría.
     private void cargarEquipoSeleccionado() {
         EquipoMedico equipo = obtenerEquipoSeleccionado();
         if (equipo == null) {
@@ -240,6 +248,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         }
     }
 
+    // Convierte lo escrito en una instancia de la categoría elegida para que el modelo la valide.
     private EquipoMedico crearEquipoDesdeFormulario() {
         String nombre = txtNombre.getText();
         String marca = txtMarca.getText();
@@ -262,6 +271,7 @@ public class FrmEquipos extends javax.swing.JFrame {
         throw new IllegalArgumentException("Seleccione una categoría de equipo.");
     }
 
+    // La tabla y los indicadores reflejan el contenido del gestor.
     private void actualizarTabla() {
         DefaultTableModel modelo = (DefaultTableModel) tblEquipos.getModel();
         tblEquipos.clearSelection();
@@ -288,6 +298,7 @@ public class FrmEquipos extends javax.swing.JFrame {
     }
 
 
+    // Esta sección contiene el diseño y los controles que genera el diseñador visual.
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

@@ -5,14 +5,17 @@ import Modelo.EquipoMedico;
 import Modelo.EquipoMonitoreo;
 import java.util.ArrayList;
 
+/** Administra los registros de equipos y aplica las reglas del módulo. */
 public class GestorSistema {
 
+    // Una sola colección admite ambas categorías a través del tipo EquipoMedico.
     private final ArrayList<EquipoMedico> listaEquipos;
 
     public GestorSistema() {
         listaEquipos = new ArrayList<>();
     }
 
+    // El registro comprueba los datos del objeto y que su serie sea única.
     public boolean registrarEquipo(EquipoMedico equipo) {
         if (equipo == null || !equipo.validarDatos() || existeEquipo(equipo.getNumeroSerie())) {
             return false;
@@ -20,6 +23,7 @@ public class GestorSistema {
         return listaEquipos.add(equipo);
     }
 
+    // La serie identifica al equipo. La búsqueda ignora espacios exteriores y mayúsculas.
     public EquipoMedico buscarEquipo(String numeroSerie) {
         if (numeroSerie == null || numeroSerie.trim().isEmpty()) {
             return null;
@@ -38,6 +42,7 @@ public class GestorSistema {
         return buscarEquipo(numeroSerie) != null;
     }
 
+    // Primero se comprueba que los datos correspondan al mismo equipo y a su categoría.
     public boolean modificarEquipo(String serieOriginal, EquipoMedico equipoActualizado) {
         EquipoMedico equipoRegistrado = buscarEquipo(serieOriginal);
         if (equipoRegistrado == null || equipoActualizado == null || !equipoActualizado.validarDatos()) {
@@ -75,10 +80,12 @@ public class GestorSistema {
         return listaEquipos.remove(equipo);
     }
 
+    // La copia protege la colección interna y conserva las referencias a los equipos.
     public ArrayList<EquipoMedico> obtenerEquipos() {
         return new ArrayList<>(listaEquipos);
     }
 
+    // Los indicadores resumen el inventario. Cada equipo aporta su propio conteo de verificaciones.
     public int contarEquipos() {
         return listaEquipos.size();
     }

@@ -5,9 +5,11 @@ import Modelo.EquipoMedico;
 import Modelo.EquipoMonitoreo;
 import java.util.ArrayList;
 
+/** Demostración por consola de la herencia, la validación y el polimorfismo del modelo. */
 public class PruebaModelo {
 
     public static void main(String[] args) {
+        // Datos ficticios de ambas categorías en una sola colección.
         ArrayList<EquipoMedico> equipos = new ArrayList<>();
         equipos.add(new EquipoImagen("Tomógrafo", "Neusoft", "NeuViz ACE SP",
                 "TC001", "Hospital A", "Tomografía"));
@@ -15,6 +17,7 @@ public class PruebaModelo {
                 "MP001", "Hospital B", 5));
 
         verificar(equipos.size() == 2, "Una lista contiene los dos equipos");
+        // Cada objeto responde a los mismos métodos según su propia categoría.
         int total = 0;
         for (EquipoMedico equipo : equipos) {
             String tipo = equipo.obtenerTipoEquipo();
@@ -38,6 +41,7 @@ public class PruebaModelo {
         verificar(equipos.get(1).calcularCantidadVerificaciones() == 8, "MP001 devuelve 8");
         verificar(total == 14, "Total de verificaciones = " + total);
 
+        // Se prueba un cambio válido y se comprueba que un cambio rechazado conserve el valor.
         EquipoMedico primerEquipo = equipos.get(0);
         primerEquipo.setMarca(" Neusoft Nueva ");
         String marcaActual = primerEquipo.getMarca();

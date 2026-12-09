@@ -6,6 +6,7 @@ import Modelo.EquipoMedico;
 import Modelo.EquipoMonitoreo;
 import java.util.ArrayList;
 
+/** Prueba las operaciones de equipos por consola con datos ficticios. */
 public class PruebaGestorEquipos {
 
     public static void main(String[] args) {
@@ -15,6 +16,7 @@ public class PruebaGestorEquipos {
         EquipoMonitoreo monitor = new EquipoMonitoreo("Monitor multiparámetros", "LEPU",
                 "UP-7000", "MP001", "Hospital B", 5);
 
+        // Pruebas de registro y búsqueda con datos válidos, duplicados y ausentes.
         verificar(gestor.contarEquipos() == 0 && gestor.calcularTotalVerificaciones() == 0,
                 "El gestor comienza vacío");
         verificar(gestor.registrarEquipo(imagen) && gestor.registrarEquipo(monitor),
@@ -41,6 +43,7 @@ public class PruebaGestorEquipos {
                 && gestor.buscarEquipo(null) == null && gestor.buscarEquipo("  ") == null,
                 "Búsqueda inexistente, nula o vacía devuelve null");
 
+        // La modificación debe conservar la serie, la categoría y la referencia original.
         EquipoImagen cambioImagen = new EquipoImagen("Tomógrafo nuevo", "Neusoft 2", "NeuViz 2",
                 "tc001", "Hospital C", "Tomografía dental");
         verificar(gestor.modificarEquipo("TC001", cambioImagen)
@@ -71,6 +74,7 @@ public class PruebaGestorEquipos {
                 && filaAnterior.equals(imagen.exportarCSV()),
                 "Modificaciones inválidas se rechazan y conservan todos los datos anteriores");
 
+        // Se comprueban los conteos, la copia de la colección y la eliminación.
         ArrayList<EquipoMedico> copia = gestor.obtenerEquipos();
         verificar(copia.size() == 2 && copia.get(0) == imagen && copia.get(1) == monitor,
                 "La copia de la lista contiene las referencias originales");
