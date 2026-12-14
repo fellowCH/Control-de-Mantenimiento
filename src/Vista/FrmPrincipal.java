@@ -135,18 +135,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnRefrescar = new javax.swing.JButton();
         pgbAvanceMantenimiento = new javax.swing.JProgressBar();
         lblEstado = new javax.swing.JLabel();
-        menuBar = new javax.swing.JMenuBar();
-        mnuModulos = new javax.swing.JMenu();
-        mniEquipos = new javax.swing.JMenuItem();
-        mniMantenimientos = new javax.swing.JMenuItem();
-        mniHistorial = new javax.swing.JMenuItem();
-        mnuArchivo = new javax.swing.JMenu();
-        mniGuardar = new javax.swing.JMenuItem();
-        jSeparator1 = new javax.swing.JPopupMenu.Separator();
-        mniExportarEquipos = new javax.swing.JMenuItem();
-        mniExportarOrdenes = new javax.swing.JMenuItem();
-        jSeparator2 = new javax.swing.JPopupMenu.Separator();
-        mniSalir = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema de Control de Mantenimiento de Equipos Médicos");
@@ -251,39 +239,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         lblEstado.setText("Sistema listo. Seleccione un módulo para comenzar.");
 
-        mnuModulos.setText("Módulos");
-
-        mniEquipos.setText("Gestión de equipos médicos");
-        mnuModulos.add(mniEquipos);
-
-        mniMantenimientos.setText("Órdenes de mantenimiento");
-        mnuModulos.add(mniMantenimientos);
-
-        mniHistorial.setText("Historial por equipo");
-        mnuModulos.add(mniHistorial);
-
-        menuBar.add(mnuModulos);
-
-        mnuArchivo.setText("Archivo");
-
-        mniGuardar.setText("Guardar datos");
-        mnuArchivo.add(mniGuardar);
-        mnuArchivo.add(jSeparator1);
-
-        mniExportarEquipos.setText("Exportar equipos a CSV");
-        mnuArchivo.add(mniExportarEquipos);
-
-        mniExportarOrdenes.setText("Exportar órdenes a CSV");
-        mnuArchivo.add(mniExportarOrdenes);
-        mnuArchivo.add(jSeparator2);
-
-        mniSalir.setText("Salir");
-        mnuArchivo.add(mniSalir);
-
-        menuBar.add(mnuArchivo);
-
-        setJMenuBar(menuBar);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -338,24 +293,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnHistorial;
     private javax.swing.JButton btnMantenimientos;
     private javax.swing.JButton btnRefrescar;
-    private javax.swing.JPopupMenu.Separator jSeparator1;
-    private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JLabel lblAvanceTitulo;
     private javax.swing.JLabel lblEquipos;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblOrdenes;
     private javax.swing.JLabel lblPrioritarias;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JMenuBar menuBar;
-    private javax.swing.JMenuItem mniEquipos;
-    private javax.swing.JMenuItem mniExportarEquipos;
-    private javax.swing.JMenuItem mniExportarOrdenes;
-    private javax.swing.JMenuItem mniGuardar;
-    private javax.swing.JMenuItem mniHistorial;
-    private javax.swing.JMenuItem mniMantenimientos;
-    private javax.swing.JMenuItem mniSalir;
-    private javax.swing.JMenu mnuArchivo;
-    private javax.swing.JMenu mnuModulos;
     private javax.swing.JProgressBar pgbAvanceMantenimiento;
     private javax.swing.JPanel pnlAccesos;
     private javax.swing.JPanel pnlIndicadores;
